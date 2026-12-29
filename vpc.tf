@@ -13,11 +13,9 @@ resource "aws_vpc" "main" {
   )
 }
 
-
 # IGw roboshop-dev
 resource "aws_internet_gateway" "main" {
   vpc_id = aws_vpc.main.id #association with vpc
-
   tags = merge(
     var.igw_tags,
     local.common_tags,
@@ -29,13 +27,11 @@ resource "aws_internet_gateway" "main" {
 
 # roboshop-dev-us-east-1a
 resource "aws_subnet" "public" {
-  count      = length(var.public_subnet_cidrs)
-  vpc_id     = aws_vpc.main.id
-  cidr_block = var.public_subnet_cidrs[count.index]
-
+  count                   = length(var.public_subnet_cidrs)
+  vpc_id                  = aws_vpc.main.id
+  cidr_block              = var.public_subnet_cidrs[count.index]
   availability_zone       = local.az_names[count.index]
   map_public_ip_on_launch = true
-
   tags = merge(
     var.public_subnet_tags,
     local.common_tags,
@@ -44,8 +40,6 @@ resource "aws_subnet" "public" {
     }
   )
 }
-
-
 
 resource "aws_subnet" "private" {
   count      = length(var.private_subnet_cidrs)
